@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>GENERATOR RPM & LKPD - BSKAP 046/H/KR/2025</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:20px;
+    background:#f4f6f9;
+}
+h1,h2,h3{
+    text-align:center;
+}
+.container{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+label{
+    font-weight:bold;
+}
+input, select, textarea{
+    width:100%;
+    padding:8px;
+    margin:5px 0 15px 0;
+}
+button{
+    padding:10px 20px;
+    background:#1976d2;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+button:hover{
+    background:#125ca1;
+}
+.output{
+    margin-top:30px;
+    background:white;
+    padding:20px;
+}
+@media print{
+    button{display:none;}
+    body{background:white;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>GENERATOR RPM & LKPD</h1>
+<h3>Sesuai Keputusan Kepala BSKAP Nomor 046/H/KR/2025</h3>
+
+<div class="container">
+
+<h2>IDENTITAS SATUAN</h2>
+
+<label>Nama Satuan Pendidikan</label>
+<input type="text" id="nama_satuan">
+
+<label>Semester</label>
+<select id="semester">
+<option>Ganjil</option>
+<option>Genap</option>
+</select>
+
+<label>Alokasi Waktu</label>
+<input type="text" id="alokasi">
+
+<label>Tempat/Tanggal</label>
+<input type="text" id="tempat">
+
+<h2>KURIKULUM & MATERI</h2>
+
+<label>Mata Pelajaran</label>
+<input type="text" id="mapel">
+
+<label>Jenjang</label>
+<select id="jenjang">
+<option>SD</option>
+<option>SMP</option>
+<option>SMA</option>
+</select>
+
+<label>Kelas</label>
+<select id="kelas">
+<option>I</option><option>II</option><option>III</option>
+<option>IV</option><option>V</option><option>VI</option>
+<option>VII</option><option>VIII</option><option>IX</option>
+<option>X</option><option>XI</option><option>XII</option>
+</select>
+
+<label>Materi Pokok</label>
+<textarea id="materi"></textarea>
+
+<h2>Praktik Pedagogis</h2>
+<textarea id="praktik">
+Discovery Learning
+Project-Based Learning (PjBL)
+Problem-Based Learning (PBL)
+Inquiry-Based Learning
+STEM
+Pembelajaran Berdiferensiasi
+Pembelajaran Kolaboratif & Experiential Learning
+Station Learning (Stasiun Pembelajaran)
+</textarea>
+
+<h2>Capaian & Tujuan</h2>
+
+<label>Capaian Pembelajaran (CP)</label>
+<textarea id="cp"></textarea>
+
+<label>Tujuan Pembelajaran (TP)</label>
+<textarea id="tp"></textarea>
+
+<h2>Dimensi Profil Lulusan</h2>
+<textarea id="profil">
+Beriman & Bertakwa
+Berkebhinekaan Global
+Penalaran Kritis
+Kreativitas
+Gotong Royong
+Kemandirian
+Kesehatan
+Komunikasi
+</textarea>
+
+<h2>Guru & Kepala Sekolah</h2>
+
+<label>Nama Guru</label>
+<input type="text" id="guru">
+
+<label>NIP Guru</label>
+<input type="text" id="nip_guru">
+
+<label>Nama Kepala Sekolah</label>
+<input type="text" id="kepsek">
+
+<label>NIP Kepala Sekolah</label>
+<input type="text" id="nip_kepsek">
+
+<button onclick="generate()">GENERATE DOKUMEN RPM & LKPD</button>
+
+</div>
+
+<div class="output" id="output"></div>
+
+<script>
+function generate(){
+
+let rpm = `
+<h2>DOKUMEN RENCANA PEMBELAJARAN MODUL (RPM)</h2>
+
+<h3>I. IDENTITAS SATUAN</h3>
+Nama Satuan Pendidikan : ${nama_satuan.value}<br>
+Semester : ${semester.value}<br>
+Alokasi Waktu : ${alokasi.value}<br>
+Tempat/Tanggal : ${tempat.value}<br>
+
+<h3>II. KURIKULUM & MATERI</h3>
+Mata Pelajaran : ${mapel.value}<br>
+Jenjang : ${jenjang.value}<br>
+Kelas : ${kelas.value}<br>
+Materi Pokok : ${materi.value}<br>
+
+<h3>III. PRAKTIK PEDAGOGIS</h3>
+<pre>${praktik.value}</pre>
+
+<h3>IV. CAPAIAN PEMBELAJARAN (CP)</h3>
+${cp.value}
+
+<h3>V. TUJUAN PEMBELAJARAN (TP)</h3>
+${tp.value}
+
+<h3>VI. DIMENSI PROFIL LULUSAN</h3>
+<pre>${profil.value}</pre>
+
+<h3>VII. PENGESAHAN</h3>
+Guru Kelas<br>
+${guru.value}<br>
+NIP. ${nip_guru.value}<br><br>
+
+Kepala Sekolah<br>
+${kepsek.value}<br>
+NIP. ${nip_kepsek.value}
+`;
+
+let lkpd = `
+<hr>
+<h2>LEMBAR KERJA PESERTA DIDIK (LKPD)</h2>
+
+Nama Sekolah : ${nama_satuan.value}<br>
+Mata Pelajaran : ${mapel.value}<br>
+Kelas : ${kelas.value}<br>
+Materi : ${materi.value}<br><br>
+
+<h3>A. Tujuan Kegiatan</h3>
+${tp.value}<br><br>
+
+<h3>B. Petunjuk Kegiatan</h3>
+1. Bacalah materi dengan seksama.<br>
+2. Diskusikan bersama kelompok.<br>
+3. Kerjakan tugas sesuai instruksi.<br><br>
+
+<h3>C. Tugas / Aktivitas</h3>
+............................................................<br>
+............................................................<br>
+............................................................<br><br>
+
+<h3>D. Refleksi</h3>
+Apa yang kamu pelajari hari ini?<br>
+............................................................
+`;
+
+document.getElementById("output").innerHTML = rpm + lkpd;
+}
+</script>
+
+</body>
+</html>
